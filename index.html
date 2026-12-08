@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Живые страницы (LivePages) — AI-платформа по литературе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Боковая навигация (ПК) / Верхняя панель (мобильные) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">AI learning</div>
+        <h1 class="brand-title">Живые страницы</h1>
+        <p class="brand-sub">LivePages · Литература и речь</p>
+      </div>
+
+      <nav class="nav-list" aria-label="Главное меню платформы">
+        <button class="nav-item active" data-section="home">
+          <span class="nav-icon">🏠</span>
+          <span>
+            <strong>Главная</strong>
+            <small>Знакомство с платформой</small>
+          </span>
+        </button>
+        <button class="nav-item" data-section="library">
+          <span class="nav-icon">📚</span>
+          <span>
+            <strong>Мир произведений</strong>
+            <small>Библиотека литературы</small>
+          </span>
+        </button>
+        <button class="nav-item" data-section="dialogue">
+          <span class="nav-icon">💬</span>
+          <span>
+            <strong>Диалог с героем</strong>
+            <small>Общение с персонажами</small>
+          </span>
+        </button>
+        <button class="nav-item" data-section="gallery">
+          <span class="nav-icon">🎭</span>
+          <span>
+            <strong>Галерея персонажей</strong>
+            <small>Характеры и сравнение</small>
+          </span>
+        </button>
+        <button class="nav-item" data-section="quiz">
+          <span class="nav-icon">✅</span>
+          <span>
+            <strong>Проверь себя</strong>
+            <small>Интерактивные задания</small>
+          </span>
+        </button>
+        <button class="nav-item" data-section="workshop">
+          <span class="nav-icon">✍️</span>
+          <span>
+            <strong>Мастерская речи</strong>
+            <small>Сочинения и грамотность</small>
+          </span>
+        </button>
+        <button class="nav-item" data-section="progress">
+          <span class="nav-icon">📊</span>
+          <span>
+            <strong>Мой прогресс</strong>
+            <small>Результаты и советы</small>
+          </span>
+        </button>
+        <button class="nav-item" data-section="mentor">
+          <span class="nav-icon">🎓</span>
+          <span>
+            <strong>AI-наставник</strong>
+            <small>Помощник по теории</small>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-outline-gold" id="openAiSettingsBtn">⚙️ Настройки ИИ</button>
+        <p class="ai-mode-indicator" id="aiModeIndicator">Режим: Встроенный ИИ-движок</p>
+      </div>
+    </aside>
+
+    <!-- Мобильный заголовок -->
+    <header class="mobile-header">
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+      <span class="mobile-title">Живые страницы</span>
+      <button class="mobile-settings-btn" id="mobileAiBtn" aria-label="Настройки ИИ">⚙️</button>
+    </header>
+
+    <!-- Основная область -->
+    <main class="main-content">
+      <!-- 0. Главная страница -->
+      <section class="page-section active" id="section-home">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="pill-gold">Образовательная AI-платформа</span>
+            <h2>Изучай литературу через живой диалог с героями</h2>
+            <p>
+              «Живые страницы» превращают чтение в исследование: задавайте вопросы литературным персонажам,
+              сравнивайте их поступки, проверяйте понимание текста и совершенствуйте письменную речь.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-gold" data-goto="dialogue">Начать диалог с героем</button>
+              <button class="btn-navy-outline" data-goto="library">Открыть библиотеку</button>
+            </div>
+          </div>
+          <div class="hero-stats-box">
+            <div class="stat-mini">
+              <strong id="homeBooksCount">5</strong>
+              <span>произведений</span>
+            </div>
+            <div class="stat-mini">
+              <strong id="homeCharsCount">6</strong>
+              <span>персонажей</span>
+            </div>
+            <div class="stat-mini">
+              <strong id="homeDialogsCount">0</strong>
+              <span>ваших диалогов</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer-banner">
+          <strong>Важное этическое условие:</strong> ответы виртуальных персонажей являются художественной
+          реконструкцией на основе текста произведений, а не дословными цитатами автора или героя.
+        </div>
+
+        <h3 class="section-subtitle">Быстрый выбор героя для диалога</h3>
+        <div class="cards-grid" id="homeQuickCharacters"></div>
+      </section>
+
+      <!-- 1. Мир произведений -->
+      <section class="page-section" id="section-library">
+        <div class="section-header">
+          <div>
+            <h2>Мир произведений</h2>
+            <p>Выберите книгу из школьной программы для изучения и общения с героями</p>
+          </div>
+        </div>
+
+        <div class="filters-bar">
+          <input type="text" id="librarySearch" class="input-field" placeholder="Поиск по названию или автору..." />
+          <select id="libraryGradeFilter" class="input-field">
+            <option value="all">Все классы</option>
+            <option value="5">5 класс</option>
+            <option value="7">7 класс</option>
+            <option value="8">8 класс</option>
+            <option value="9">9 класс</option>
+            <option value="10">10 класс</option>
+          </select>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="libraryFavOnly" />
+            <span>★ Избранное</span>
+          </label>
+        </div>
+
+        <div class="cards-grid" id="libraryGrid"></div>
+      </section>
+
+      <!-- 2. Диалог с героем -->
+      <section class="page-section" id="section-dialogue">
+        <div class="section-header">
+          <div>
+            <h2>Диалог с литературным героем</h2>
+            <p>Задайте вопрос персонажу и обсудите мотивы его поступков</p>
+          </div>
+          <div class="character-selector-wrap">
+            <select id="dialogueCharacterSelect" class="input-field"></select>
+            <button class="btn-outline-dark" id="clearChatBtn">Очистить чат</button>
+          </div>
+        </div>
+
+        <div class="chat-layout">
+          <div class="chat-character-card" id="chatCharacterInfo"></div>
+
+          <div class="chat-window-card">
+            <div class="chat-disclaimer">
+              Художественная реконструкция ответа на основе событий произведения · Не дословная цитата
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div class="suggested-questions" id="suggestedQuestions"></div>
+
+            <form class="chat-input-form" id="chatForm">
+              <input
+                type="text"
+                id="chatInput"
+                class="input-field"
+                placeholder="Напишите вопрос персонажу..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="btn-gold">Отправить</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Галерея персонажей -->
+      <section class="page-section" id="section-gallery">
+        <div class="section-header">
+          <div>
+            <h2>Галерея персонажей</h2>
+            <p>Структурированный анализ характеров, мотивов и сравнение героев</p>
+          </div>
+        </div>
+
+        <div class="gallery-tabs">
+          <button class="tab-btn active" data-gallery-tab="cards">Карточки героев</button>
+          <button class="tab-btn" data-gallery-tab="compare">Сравнение двух героев</button>
+        </div>
+
+        <div id="galleryCardsView" class="cards-grid"></div>
+
+        <div id="galleryCompareView" class="compare-box hidden">
+          <div class="compare-controls">
+            <div>
+              <label for="compareCharA">Первый персонаж</label>
+              <select id="compareCharA" class="input-field"></select>
+            </div>
+            <div>
+              <label for="compareCharB">Второй персонаж</label>
+              <select id="compareCharB" class="input-field"></select>
+            </div>
+          </div>
+          <div id="compareTableContainer"></div>
+        </div>
+      </section>
+
+      <!-- 4. Проверь себя -->
+      <section class="page-section" id="section-quiz">
+        <div class="section-header">
+          <div>
+            <h2>Проверь себя</h2>
+            <p>Интерактивные задания с объяснением правильных ответов по тексту произведения</p>
+          </div>
+          <select id="quizBookSelect" class="input-field"></select>
+        </div>
+
+        <div class="quiz-card" id="quizContainer"></div>
+      </section>
+
+      <!-- 5. Мастерская речи -->
+      <section class="page-section" id="section-workshop">
+        <div class="section-header">
+          <div>
+            <h2>Мастерская речи</h2>
+            <p>Напишите мини-сочинение после диалога с героем и получите рекомендации без переписывания текста</p>
+          </div>
+        </div>
+
+        <div class="workshop-grid">
+          <div class="workshop-editor-card">
+            <label for="essayTopicSelect">Тема сочинения</label>
+            <select id="essayTopicSelect" class="input-field"></select>
+
+            <label for="essayText" style="margin-top: 14px; display: block;">Ваш текст</label>
+            <textarea
+              id="essayText"
+              class="essay-textarea"
+              rows="10"
+              placeholder="Напишите рассуждение (от 3–4 предложений). Опирайтесь на события произведения, приводите примеры поступков героя..."
+            ></textarea>
+
+            <div class="workshop-actions">
+              <span class="word-counter" id="essayWordCount">Слов: 0</span>
+              <button class="btn-gold" id="checkEssayBtn">Проверить сочинение</button>
+            </div>
+          </div>
+
+          <div class="workshop-feedback-card" id="essayFeedback">
+            <h3>Анализ и рекомендации</h3>
+            <p class="muted-text">
+              Система проверит структуру, логику, аргументацию, наличие литературных примеров, речевые повторы и базовую грамотность — и подскажет, как улучшить текст самостоятельно.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Мой прогресс -->
+      <section class="page-section" id="section-progress">
+        <div class="section-header">
+          <div>
+            <h2>Мой прогресс</h2>
+            <p>Статистика обучения, пройденные тесты и персональные рекомендации</p>
+          </div>
+          <button class="btn-outline-dark" id="resetProgressBtn">Сбросить прогресс</button>
+        </div>
+
+        <div class="progress-summary-grid" id="progressSummaryGrid"></div>
+
+        <div class="progress-details-grid">
+          <div class="card-milk">
+            <h3>Навыки и активность</h3>
+            <div id="progressBars"></div>
+          </div>
+          <div class="card-milk">
+            <h3>Индивидуальные рекомендации</h3>
+            <ul id="progressRecommendations" class="clean-list"></ul>
+          </div>
+        </div>
+
+        <div class="card-milk" style="margin-top: 20px;">
+          <h3>История проверенных сочинений</h3>
+          <div id="savedEssaysList"></div>
+        </div>
+      </section>
+
+      <!-- 7. AI-наставник -->
+      <section class="page-section" id="section-mentor">
+        <div class="section-header">
+          <div>
+            <h2>AI-наставник</h2>
+            <p>Универсальный помощник по теории литературы и русскому языку</p>
+          </div>
+        </div>
+
+        <div class="mentor-card">
+          <div class="mentor-topics" id="mentorQuickTopics"></div>
+          <div class="chat-messages mentor-messages" id="mentorMessages"></div>
+          <form class="chat-input-form" id="mentorForm">
+            <input
+              type="text"
+              id="mentorInput"
+              class="input-field"
+              placeholder="Спросите о литературном термине, композиции или сочинении..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn-gold">Спросить</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модальное окно настроек ИИ (опционально) -->
+  <div class="modal-backdrop hidden" id="aiModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Настройки ИИ-движка</h3>
+        <button class="modal-close" id="closeAiModal">✕</button>
+      </div>
+      <p class="muted-text">
+        По умолчанию сайт работает на встроенном интеллектуальном движке (без интернета и ключей).
+        При желании вы можете подключить любой OpenAI-совместимый API для живой генерации ответов.
+      </p>
+      <div class="modal-form">
+        <label>Режим работы</label>
+        <select id="aiModeSelect" class="input-field">
+          <option value="local">Встроенный движок (офлайн, стабильно)</option>
+          <option value="api">Внешний LLM API (OpenAI-совместимый)</option>
+        </select>
+
+        <div id="apiFieldsWrap" class="hidden">
+          <label>API Endpoint (URL)</label>
+          <input type="text" id="apiEndpointInput" class="input-field" placeholder="https://api.openai.com/v1/chat/completions" />
+
+          <label>Модель</label>
+          <input type="text" id="apiModelInput" class="input-field" placeholder="gpt-4o-mini" />
+
+          <label>API Ключ (хранится только в вашем браузере)</label>
+          <input type="password" id="apiKeyInput" class="input-field" placeholder="sk-..." />
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-gold" id="saveAiSettingsBtn">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
